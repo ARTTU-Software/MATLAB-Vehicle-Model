@@ -1,16 +1,17 @@
-%% run_steering_test.m  -  steering test of the New Quarter Car (first version)
-% rack_in = sine (settings in qc_test_settings.m, TEST.steer), road height fixed at 0,
-% chassis fixed. Plots toe and camber against rack travel and saves the results.
-% Rack sign: + = positive direction of the rack Prismatic joint (along Y).
+%% Steering test
+% Moves the steering rack with a sine while the road stays at 0, and plots toe,
+% camber and contact force against rack travel.
+% Settings: TEST.steer in qc_test_settings.m. Rack + = along +Y.
+% Saves results/quartercar_steering.mat and .png.
 
-init_car;                                   % parameters (note: init_car calls clear)
-qc_test_settings;                           % TEST.* (must come after init_car)
+init_car;
+qc_test_settings;                           % after init_car (init_car clears the workspace)
 
 %% Inputs
 S = TEST.steer;
 t = (0:TEST.sim.dt:S.Tend)';
-rack_in   = timeseries(S.amp*sin(2*pi*S.freq*t), t);   % rack displacement [m]
-z_road_in = timeseries(zeros(size(t)), t);             % road held at the static height [m]
+rack_in   = timeseries(S.amp*sin(2*pi*S.freq*t), t);   % [m]
+z_road_in = timeseries(zeros(size(t)), t);             % road at static height
 
 %% Simulation
 simOut = sim('suspension_model', 'StopTime', num2str(S.Tend), ...
@@ -20,10 +21,10 @@ sig  = @(name) squeeze(simOut.(name).Data);
 tt   = simOut.toe_deg.Time;
 rack = 1000*interp1(t, rack_in.Data, tt);               % [mm]
 toe    =  sig('toe_deg');     toe    = toe - toe(1);    % [deg]
-camber = -sig('camber_deg');  camber = camber - camber(1);   % vehicle convention
+camber = -sig('camber_deg');  camber = camber - camber(1);
 Fz = interp1(simOut.Fz_contact.Time, sig('Fz_contact'), tt); % [N]
 
-%% Metrics (central half of the rack stroke)
+%% Slopes over the middle half of the rack travel
 idx = abs(rack) <= 0.5*max(abs(rack));
 pt = polyfit(rack(idx), toe(idx), 1);
 pc = polyfit(rack(idx), camber(idx), 1);
@@ -71,4 +72,4 @@ steering = table(tt, rack, toe, camber, Fz, ...
 if ~isfolder(fullfile(qc_root,'results')), mkdir(fullfile(qc_root,'results')); end
 save(fullfile(qc_root,'results','quartercar_steering.mat'),'steering');
 exportgraphics(fig,fullfile(qc_root,'results','quartercar_steering.png'),'Resolution',200,'BackgroundColor','white');
-disp('>>> Saved quartercar_steering.mat and quartercar_steering.png');
+disp('Saved quartercar_steering.mat and quartercar_steering.png');

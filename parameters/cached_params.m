@@ -54,6 +54,10 @@ Hardpoints.hp_tierod_in.value = [0.105454, 0.25, 0.126397];
 Hardpoints.hp_tierod_in.unit = 'm';
 Hardpoints.hp_tierod_out.value = [0.086252, 0.575546, 0.2065];
 Hardpoints.hp_tierod_out.unit = 'm';
+Tire.vertical_stiffness.value = 77858.6;
+Tire.vertical_stiffness.unit = 'N/m';
+Tire.vertical_damping.value = 105;
+Tire.vertical_damping.unit = 'N*s/m';
 
 % Automatic Calculations for Simscape
 Hardpoints.hp_pushrod_in.value = Hardpoints.hp_bcr_pushrod.value;

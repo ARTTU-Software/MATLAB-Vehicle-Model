@@ -1,23 +1,12 @@
 function add_test_links(mode)
-%ADD_TEST_LINKS Add the hyperlink table to suspension_model.
+%ADD_TEST_LINKS Add the hyperlink table under the blocks of suspension_model.
+%   add_test_links            add or redraw the table
+%   add_test_links('remove')  remove it
 %
-%   add_test_links            Add the title and hyperlink table (replaces an existing one).
-%   add_test_links('remove')  Remove the title and hyperlink table.
-%
-%   The table is placed under the blocks and uses the same style as sm_car.slx.
-%   It has links to run the bump and steering tests, reload the parameters, open the
-%   Excel file and the test settings, and open the test scripts.
-%
-%   Only annotations are changed. All block parameters and the number of blocks and
-%   lines are compared before saving; if they differ, the model is closed without saving.
-%   A backup of the model and plot_with_tie_rod.m is saved in backups/ first.
-%
-%   Open the project (new_model.prj) before running this function.
-%
-% 
+%   Same style as the test table in sm_car.slx. Only annotations change; the model is
+%   saved only if all block parameters are unchanged. A backup goes to backups/.
 
-% If true, plot_with_tie_rod.m is updated to read the test settings from
-% qc_test_settings.m (only if it does not already do so).
+% true: plot_with_tie_rod.m reads the test settings from qc_test_settings.m
 patchPlotScript = true;
 
 if nargin < 1, mode = 'add'; end
@@ -45,17 +34,17 @@ bk = fullfile(here, 'backups', ['backup_links_' char(datetime('now', 'Format', '
 mkdir(bk);
 copyfile(which([mdl '.slx']), bk);
 copyfile(which('plot_with_tie_rod.m'), bk);
-fprintf('>>> Backup saved in %s\n', bk);
+fprintf('Backup saved in %s\n', bk);
 
-%% Load the model and record its blocks and parameters
+%% Load the model and record its blocks
 load_system(mdl);
 before = snapshot(mdl);
 
-% Remove annotations added by earlier versions of this function.
+% Remove the table added before
 removeTagged(mdl, {'QC_LINKS', 'QC_TITLE', 'QC_UI'});
 
 if strcmpi(mode, 'add')
-    %% Place the table under the top-level blocks
+    %% Position under the blocks
     hb = find_system(mdl, 'SearchDepth', 1, 'FindAll', 'on', 'Type', 'block');
     P  = get_param(hb, 'Position'); if iscell(P), P = cell2mat(P); end
     xL = min(P(:,1));
@@ -78,7 +67,7 @@ if strcmpi(mode, 'add')
     try, set_param(h, 'FixedWidth', 'on', 'FixedHeight', 'off'); catch, end
 end
 
-%% Check that only annotations changed, then save
+%% Check and save
 after = snapshot(mdl);
 [ok, msg] = samePhysics(before, after);
 if ~ok
@@ -88,7 +77,7 @@ end
 open_system(mdl);
 set_param(mdl, 'ZoomFactor', 'FitSystem');
 save_system(mdl);
-fprintf('>>> Check passed (all block parameters unchanged). %s.slx saved.\n', mdl);
+fprintf('Check passed (all block parameters unchanged). %s.slx saved.\n', mdl);
 
 if strcmpi(mode, 'add') && patchPlotScript
     patchPlot(which('plot_with_tie_rod.m'));
@@ -101,11 +90,9 @@ end
 %% Local functions
 
 function html = tableHTML(mdl)
-%TABLEHTML Rich-text HTML for the hyperlink table.
-%   The HTML structure and style (Arial 12px, black border, blue underlined links)
-%   are the same as in the test table of sm_car.slx.
+% HTML of the table (same style as sm_car.slx).
 
-% Each link first changes to the project root, so result files are saved there.
+% Each link first goes to the project root
 if exist('qc_root', 'file') == 2
     go = 'cd(qc_root);';
 else
@@ -149,7 +136,7 @@ html = [ ...
 end
 
 function h = newAnnotation(mdl)
-%NEWANNOTATION Create an empty annotation in the model and return its handle.
+% New empty annotation.
 try
     a = Simulink.Annotation([mdl '/QC_tmp']);
     h = a.Handle;
@@ -159,7 +146,7 @@ end
 end
 
 function removeTagged(mdl, tags)
-%REMOVETAGGED Delete the top-level annotations whose Tag is one of TAGS.
+% Delete top-level annotations with one of the given tags.
 hs = find_system(mdl, 'SearchDepth', 1, 'FindAll', 'on', 'Type', 'annotation');
 for i = 1:numel(hs)
     try
@@ -172,8 +159,7 @@ end
 end
 
 function S = snapshot(mdl)
-%SNAPSHOT Record all blocks, lines and block dialog parameters of the model,
-%   including blocks inside subsystems and library links.
+% All blocks, lines and block parameters of the model.
 opts = {'FollowLinks', 'on', 'LookUnderMasks', 'all', 'FindAll', 'on'};
 try
     hb = find_system(mdl, opts{:}, 'MatchFilter', @Simulink.match.allVariants, 'Type', 'block');
@@ -208,7 +194,7 @@ end
 end
 
 function [ok, msg] = samePhysics(A, B)
-%SAMEPHYSICS Compare two snapshots. OK is false if any block, line or parameter differs.
+% True if no block, line or parameter changed.
 ok = true; msg = '';
 if A.nBlocks ~= B.nBlocks || A.nLines ~= B.nLines || ~isequal(A.h, B.h)
     ok = false;
@@ -226,11 +212,10 @@ end
 end
 
 function patchPlot(f)
-%PATCHPLOT Make plot_with_tie_rod.m read amp, freq, Tend, MaxStep and RelTol
-%   from qc_test_settings.m. Does nothing if the script already uses qc_test_settings.
+% Make plot_with_tie_rod.m read its settings from qc_test_settings.m.
 src = fileread(f);
 if contains(src, 'qc_test_settings')
-    fprintf('>>> plot_with_tie_rod.m already reads qc_test_settings.m - not changed.\n');
+    fprintf('plot_with_tie_rod.m already reads qc_test_settings.m - not changed.\n');
     return
 end
 o = {'lineanchors', 'once'};
@@ -247,7 +232,7 @@ new = regexprep(new, pAmp, ['qc_test_settings;                           % test 
 new = regexprep(new, pFreq, 'freq = TEST.bump.freq;                      % [Hz]', o{:});
 new = regexprep(new, pTend, 'Tend = TEST.bump.Tend;                      % [s]', o{:});
 new = regexprep(new, '\(0:0\.001:Tend\)', '(0:TEST.sim.dt:Tend)', o{:});
-% The sim call is replaced only if it is on a single line.
+% Only a single-line sim call is replaced
 pSim = '^[ \t]*simOut[ \t]*=[ \t]*sim\(''suspension_model''[^\r\n]*';
 simLine = regexp(new, pSim, 'match', o{:});
 if ~isempty(simLine) && ~endsWith(strtrim(simLine), '...')
@@ -256,8 +241,8 @@ if ~isempty(simLine) && ~endsWith(strtrim(simLine), '...')
 end
 if ~isempty(regexp(new, 'zIn\s*=s\s', 'once'))
     new = regexprep(new, 'zIn\s*=s\s', 'zIn     = ', 'once');
-    fprintf('>>> Fixed the typo "zIn =s" in plot_with_tie_rod.m.\n');
+    fprintf('Fixed the typo "zIn =s" in plot_with_tie_rod.m.\n');
 end
 fid = fopen(f, 'w', 'n', 'UTF-8'); fprintf(fid, '%s', new); fclose(fid);
-fprintf('>>> plot_with_tie_rod.m now reads the test settings from qc_test_settings.m.\n');
+fprintf('plot_with_tie_rod.m now reads the test settings from qc_test_settings.m.\n');
 end

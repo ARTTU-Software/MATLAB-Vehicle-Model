@@ -1,4 +1,6 @@
-%% Quarter Car Model - Initialization Script 
+%% Parameters
+% Loads the quarter car parameters into the workspace.
+% The Excel file is read only when it is newer than cached_params.m.
 clear; clc;
 
 
@@ -24,18 +26,17 @@ if isfile(cache_file)
     end
 end
 
-%% Generate Cache File if the excel file was modified 
+%% Read the Excel file and write cached_params.m
 if needs_update
     disp('Modifications detected in Excel. Reading data and generating new cache...');
 
-   
+
     T = readtable(excel_file, 'Sheet', 'Parameters');
 
-%cache file
     fid = fopen(cache_file, 'w');
     fprintf(fid, '%% Auto-generated file from Excel. DO NOT EDIT MANUALLY!\n\n');
 
-    
+
     for i = 1:height(T)
         category = char(T.Category{i});
         param = char(T.Parameter{i});
@@ -44,18 +45,18 @@ if needs_update
         val_z = T.Value_Z(i);
         unit = char(T.Unit{i});
 
-     
+
         if ~isnan(val_y) && ~isnan(val_z)
             fprintf(fid, '%s.%s.value = [%g, %g, %g];\n', category, param, val_x, val_y, val_z);
         else
-          
+
             fprintf(fid, '%s.%s.value = %g;\n', category, param, val_x);
         end
-       
+
         fprintf(fid, '%s.%s.unit = ''%s'';\n', category, param, unit);
     end
 
- 
+
     fprintf(fid, '\n%% Automatic Calculations for Simscape\n');
     fprintf(fid, 'Hardpoints.hp_pushrod_in.value = Hardpoints.hp_bcr_pushrod.value;\n');
     fprintf(fid, 'Hardpoints.pushrod_length.value = norm(Hardpoints.hp_pushrod_out.value - Hardpoints.hp_pushrod_in.value);\n');
@@ -66,7 +67,7 @@ else
     disp('No changes detected in Excel. Loading parameters from cache...');
 end
 
-%% Load Data into Workspace
+%% Load the parameters
 run(cache_file);
 
-disp('>>> init_car script loaded successfully!');
+disp('Parameters loaded.');
