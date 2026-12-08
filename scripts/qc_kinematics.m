@@ -2,13 +2,11 @@ function K = qc_kinematics(simOut, Hardpoints, Tire, side)
 
 %   K = qc_kinematics(simOut, Hardpoints, Tire)
 %   K = qc_kinematics(simOut, Hardpoints, Tire, side)   side = +1 left (default), -1 right
-%
 %   Uses the logged signals wc_xyz (wheel centre) and upright_R (upright rotation).
 %   A point fixed to the upright is at  P = c + R*(P_design - c_design).
 %   Returns a table with one row per time step: travel, toe, camber, caster, KPI,
 %   caster moment arm, scrub radius, steer axis offset, hub lead, kingpin axis points,
 %   contact patch movement, FVSA length and angle, Fz.
-%
 %   Model axes: x forward, y left, z up
 %   Signs: toe-in +, camber top out +, caster top rearward +, KPI top inboard +,
 %   scrub + when the steer axis meets the ground inboard of the contact patch.

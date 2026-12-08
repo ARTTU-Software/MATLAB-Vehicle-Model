@@ -1,11 +1,10 @@
 %% Steering test
 % Moves the steering rack with a sine while the road stays at 0, and plots toe,
 % camber and contact force against rack travel.
-% Settings: TEST.steer in qc_test_settings.m. Rack + = along +Y.
-% Saves results/quartercar_steering.mat and .png.
+
 
 init_car;
-qc_test_settings;                           % after init_car (init_car clears the workspace)
+qc_test_settings;                       
 
 %% Inputs
 S = TEST.steer;
