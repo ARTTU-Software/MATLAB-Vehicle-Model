@@ -1,0 +1,396 @@
+{
+  "name": "balkans-speed-profile",
+  "execution": "parallel-after-pilot",
+  "model": "sm_car",
+  "maneuver": "CRG Balkans",
+  "finalLaps": 1,
+  "targetLapTime_s": 70,
+  "validationSeconds": 1.3,
+  "stopTime_s": 200,
+  "fixed": {
+    "blend_distance": 10,
+    "decimation": 1
+  },
+  "baseline": {
+    "diff_exp": 1.2,
+    "diff_smooth": 8,
+    "curv_smooth": 12,
+    "lim_smooth": 20,
+    "target_shape_smooth": 2,
+    "vmax": 26,
+    "vmin": 3
+  },
+  "bounds": {
+    "diff_exp": [
+      0.7,
+      1.6
+    ],
+    "diff_smooth": [
+      3,
+      15
+    ],
+    "curv_smooth": [
+      5,
+      25
+    ],
+    "lim_smooth": [
+      5,
+      61
+    ],
+    "target_shape_smooth": [
+      1,
+      9
+    ],
+    "vmax": [
+      18,
+      30
+    ],
+    "vmin": [
+      2.5,
+      7
+    ]
+  },
+  "refinementStep": {
+    "diff_exp": 0.1,
+    "diff_smooth": 2,
+    "curv_smooth": 2,
+    "lim_smooth": 4,
+    "target_shape_smooth": 2,
+    "vmax": 1,
+    "vmin": 0.5
+  },
+  "candidateDesign": "R001 native coefficients; R002 conservative and R003 faster joint settings; R004-R017 one-at-a-time bounds; R018-R033 seeded 16-point stratified joint design. Inputs are expanded below; no Statistics Toolbox required.",
+  "seed": 20261104,
+  "candidates": [
+    {
+      "RunNumber": 1,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 2,
+      "diff_exp": 1,
+      "diff_smooth": 5,
+      "curv_smooth": 9,
+      "lim_smooth": 31,
+      "target_shape_smooth": 3,
+      "vmax": 20,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 3,
+      "diff_exp": 1.4,
+      "diff_smooth": 11,
+      "curv_smooth": 17,
+      "lim_smooth": 11,
+      "target_shape_smooth": 1,
+      "vmax": 30,
+      "vmin": 5
+    },
+    {
+      "RunNumber": 4,
+      "diff_exp": 0.7,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 5,
+      "diff_exp": 1.6,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 6,
+      "diff_exp": 1.2,
+      "diff_smooth": 3,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 7,
+      "diff_exp": 1.2,
+      "diff_smooth": 15,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 8,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 5,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 9,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 25,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 10,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 5,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 11,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 61,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 12,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 1,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 13,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 9,
+      "vmax": 26,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 14,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 18,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 15,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 30,
+      "vmin": 3
+    },
+    {
+      "RunNumber": 16,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 2.5
+    },
+    {
+      "RunNumber": 17,
+      "diff_exp": 1.2,
+      "diff_smooth": 8,
+      "curv_smooth": 12,
+      "lim_smooth": 20,
+      "target_shape_smooth": 2,
+      "vmax": 26,
+      "vmin": 7
+    },
+    {
+      "RunNumber": 18,
+      "diff_exp": 1.17,
+      "diff_smooth": 7,
+      "curv_smooth": 19,
+      "lim_smooth": 7,
+      "target_shape_smooth": 5,
+      "vmax": 21.8,
+      "vmin": 2.61
+    },
+    {
+      "RunNumber": 19,
+      "diff_exp": 1.21,
+      "diff_smooth": 11,
+      "curv_smooth": 9,
+      "lim_smooth": 11,
+      "target_shape_smooth": 1,
+      "vmax": 25.47,
+      "vmin": 5.53
+    },
+    {
+      "RunNumber": 20,
+      "diff_exp": 1.34,
+      "diff_smooth": 11,
+      "curv_smooth": 11,
+      "lim_smooth": 51,
+      "target_shape_smooth": 3,
+      "vmax": 21.65,
+      "vmin": 3.89
+    },
+    {
+      "RunNumber": 21,
+      "diff_exp": 1.55,
+      "diff_smooth": 9,
+      "curv_smooth": 7,
+      "lim_smooth": 17,
+      "target_shape_smooth": 3,
+      "vmax": 23.08,
+      "vmin": 6.79
+    },
+    {
+      "RunNumber": 22,
+      "diff_exp": 1.39,
+      "diff_smooth": 13,
+      "curv_smooth": 5,
+      "lim_smooth": 37,
+      "target_shape_smooth": 5,
+      "vmax": 26.02,
+      "vmin": 3.02
+    },
+    {
+      "RunNumber": 23,
+      "diff_exp": 1.53,
+      "diff_smooth": 15,
+      "curv_smooth": 19,
+      "lim_smooth": 45,
+      "target_shape_smooth": 1,
+      "vmax": 29.63,
+      "vmin": 5.06
+    },
+    {
+      "RunNumber": 24,
+      "diff_exp": 0.88,
+      "diff_smooth": 5,
+      "curv_smooth": 21,
+      "lim_smooth": 59,
+      "target_shape_smooth": 7,
+      "vmax": 29.09,
+      "vmin": 6.13
+    },
+    {
+      "RunNumber": 25,
+      "diff_exp": 1.02,
+      "diff_smooth": 11,
+      "curv_smooth": 23,
+      "lim_smooth": 41,
+      "target_shape_smooth": 3,
+      "vmax": 24.56,
+      "vmin": 4.72
+    },
+    {
+      "RunNumber": 26,
+      "diff_exp": 0.71,
+      "diff_smooth": 13,
+      "curv_smooth": 25,
+      "lim_smooth": 27,
+      "target_shape_smooth": 7,
+      "vmax": 23.41,
+      "vmin": 5.01
+    },
+    {
+      "RunNumber": 27,
+      "diff_exp": 1.46,
+      "diff_smooth": 5,
+      "curv_smooth": 11,
+      "lim_smooth": 31,
+      "target_shape_smooth": 5,
+      "vmax": 19.4,
+      "vmin": 3.15
+    },
+    {
+      "RunNumber": 28,
+      "diff_exp": 0.85,
+      "diff_smooth": 5,
+      "curv_smooth": 17,
+      "lim_smooth": 19,
+      "target_shape_smooth": 9,
+      "vmax": 19.52,
+      "vmin": 4.05
+    },
+    {
+      "RunNumber": 29,
+      "diff_exp": 1.07,
+      "diff_smooth": 3,
+      "curv_smooth": 15,
+      "lim_smooth": 51,
+      "target_shape_smooth": 3,
+      "vmax": 26.38,
+      "vmin": 5.59
+    },
+    {
+      "RunNumber": 30,
+      "diff_exp": 0.79,
+      "diff_smooth": 7,
+      "curv_smooth": 9,
+      "lim_smooth": 37,
+      "target_shape_smooth": 5,
+      "vmax": 28.47,
+      "vmin": 4.27
+    },
+    {
+      "RunNumber": 31,
+      "diff_exp": 0.98,
+      "diff_smooth": 13,
+      "curv_smooth": 15,
+      "lim_smooth": 57,
+      "target_shape_smooth": 7,
+      "vmax": 18.27,
+      "vmin": 6.59
+    },
+    {
+      "RunNumber": 32,
+      "diff_exp": 1.31,
+      "diff_smooth": 9,
+      "curv_smooth": 21,
+      "lim_smooth": 23,
+      "target_shape_smooth": 9,
+      "vmax": 27.5,
+      "vmin": 3.38
+    },
+    {
+      "RunNumber": 33,
+      "diff_exp": 1.11,
+      "diff_smooth": 7,
+      "curv_smooth": 13,
+      "lim_smooth": 13,
+      "target_shape_smooth": 7,
+      "vmax": 20.48,
+      "vmin": 6.41
+    }
+  ]
+}

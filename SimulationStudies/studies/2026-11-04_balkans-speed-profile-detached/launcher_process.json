@@ -1,0 +1,9 @@
+{
+  "processId": 17428,
+  "parentProcessId": 26924,
+  "parentName": "WmiPrvSE.exe",
+  "startedAt": "2026-11-04T13:50:53.7492385+02:00",
+  "launchMethod": "Windows WMI Win32_Process.Create; hidden independent process outside Codex process tree",
+  "studyFolder": "E:\\Matlab\\Dev_Battery\\SimulationStudies\\studies\\2026-11-04_balkans-speed-profile-detached",
+  "commandLine": "\"C:\\Program Files\\MATLAB\\R2026b\\bin\\matlab.exe\" -sd \"E:\\Matlab\\Dev_Battery\\SimulationStudies\\studies\\2026-11-04_balkans-speed-profile-detached\" -batch \"addpath('E:\\Matlab\\Dev_Battery\\SimulationStudies\\studies\\2026-11-04_balkans-speed-profile-detached\\code','-begin'); balkans_detached_entry;\""
+}

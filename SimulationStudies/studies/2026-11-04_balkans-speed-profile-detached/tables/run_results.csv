@@ -1,0 +1,48 @@
+RunNumber,StopCondition,LapTime_s
+1,excessive roll,NaN
+2,low speed,NaN
+3,excessive roll,NaN
+4,low speed,NaN
+5,excessive roll,NaN
+6,low speed,NaN
+7,lateral deviation,NaN
+8,lateral deviation,NaN
+9,lateral deviation,NaN
+10,lateral deviation,NaN
+11,lateral deviation,NaN
+12,excessive roll,NaN
+13,lateral deviation,NaN
+14,lateral deviation,NaN
+15,excessive roll,NaN
+16,low speed,NaN
+17,low speed,NaN
+18,lateral deviation,NaN
+19,excessive roll,NaN
+20,low speed,NaN
+21,excessive roll,NaN
+22,excessive roll,NaN
+23,excessive roll,NaN
+24,low speed,NaN
+25,low speed,NaN
+26,lateral deviation,NaN
+27,excessive roll,NaN
+28,final lap reached,91.0219799436698
+29,lateral deviation,NaN
+30,lateral deviation,NaN
+31,final lap reached,71.1945630258863
+32,low speed,NaN
+33,lateral deviation,NaN
+34,final lap reached,73.2686701435338
+35,final lap reached,69.4300387276995
+36,final lap reached,73.0906852500131
+37,final lap reached,69.7276239702945
+38,final lap reached,71.2686574295646
+39,final lap reached,71.2689427232506
+40,final lap reached,71.0498577165938
+41,final lap reached,71.3041051010243
+42,final lap reached,70.9477892042555
+43,final lap reached,71.5188167786266
+44,final lap reached,71.9233030100067
+45,final lap reached,68.6826168731443
+46,final lap reached,72.8841750711199
+47,final lap reached,69.8995638880929
