@@ -8,9 +8,9 @@ FILE_FORMAT              = 'ASCII'
 !
 ! Copyright 2026 The MathWorks, Inc.
 !
-! Date written: 23-Nov-2026 13:43:38
+! Date written: 30-Nov-2026 12:41:58
 !
-! Model name: C_refined
+! Model name: C_bestfit
 !
 $----------------------------------------------------------------units
 [UNITS]
@@ -22,7 +22,7 @@ TIME                     = 'second'
 $----------------------------------------------------------------model
 [MODEL]
 FITTYP                   = 62                $Magic Formula Version number
-TYRESIDE                 = 'Right'
+TYRESIDE                 = 'RIGHT'
 LONGVL                   = 11.52             $Nominal speed
 PROPERTY_FILE_FORMAT     = 'MF-TYRE'
 FUNCTION_NAME            = ''
@@ -216,20 +216,20 @@ PPY2                     = 0.82266           $Influence of inflation pressure on
 PPY3                     = -0.10962          $Linear influence of inflation pressure on lateral peak friction
 PPY4                     = -0.10069          $Quadratic influence of inflation pressure on lateral peak friction
 PPY5                     = -0.41525          $Influence of inflation pressure on camber stiffness
-RBY1                     = 26.086            $Slope factor for combined Fy reduction
-RBY2                     = 42.609            $Variation of slope Fy reduction with alpha
-RBY3                     = 0.06916           $Shift term for alpha in slope Fy reduction
+RBY1                     = 30.626            $Slope factor for combined Fy reduction
+RBY2                     = 21.23             $Variation of slope Fy reduction with alpha
+RBY3                     = 0                 $Shift term for alpha in slope Fy reduction
 RBY4                     = -9.74545          $Influence of camber on stiffness of Fy combined
-RCY1                     = 0.98677           $Shape factor for combined Fy reduction
-REY1                     = 0.17976           $Curvature factor of combined Fy
-REY2                     = 0.31385           $Curvature factor of combined Fy with load
-RHY1                     = -0.00109          $Shift factor for combined Fy reduction
-RHY2                     = -0.00323          $Shift factor for combined Fy reduction with load
+RCY1                     = 0.97505           $Shape factor for combined Fy reduction
+REY1                     = 0.07234           $Curvature factor of combined Fy
+REY2                     = 0.29879           $Curvature factor of combined Fy with load
+RHY1                     = -0.001            $Shift factor for combined Fy reduction
+RHY2                     = 0.00552           $Shift factor for combined Fy reduction with load
 RVY1                     = -0.00373          $Kappa induced side force Svyk/Muy*Fz at Fznom
 RVY2                     = -0.04271          $Variation of Svyk/Muy*Fz with load
 RVY3                     = 0.06022           $Variation of Svyk/Muy*Fz with camber
 RVY4                     = 9.81436           $Variation of Svyk/Muy*Fz with alpha
-RVY5                     = -0.55             $Variation of Svyk/Muy*Fz with kappa
+RVY5                     = 0                 $Variation of Svyk/Muy*Fz with kappa
 RVY6                     = 50                $Variation of Svyk/Muy*Fz with atan(kappa)
 $-------------------------------------------------rolling_coefficients
 [ROLLING_COEFFICIENTS]
