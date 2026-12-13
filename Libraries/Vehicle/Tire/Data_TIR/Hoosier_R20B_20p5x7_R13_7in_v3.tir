@@ -22,7 +22,7 @@ TIME                     = 'second'
 $----------------------------------------------------------------model
 [MODEL]
 FITTYP                   = 62                $Magic Formula Version number
-TYRESIDE                 = 'RIGHT'
+TYRESIDE                 = 'Right'
 LONGVL                   = 11.52             $Nominal speed
 PROPERTY_FILE_FORMAT     = 'MF-TYRE'
 FUNCTION_NAME            = ''
